@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-sprinthost
+  group: deploy-infinityfree.com
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - name: Deploy website
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: ${{ secrets.FTP_USERNAME }}.xsph.ru
+          server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
 
@@ -37,8 +37,8 @@ jobs:
 
           local-dir: ./
 
-          server-dir: ./domains/${{ secrets.FTP_USERNAME }}.xsph.ru/public_html/
-
+          server-dir: ./home/vol1_7/infinityfree.com/{{ secrets.FTP_USERNAME }}/htdocs/
+          
           exclude: |
             **/.git*
             **/.git*/**
