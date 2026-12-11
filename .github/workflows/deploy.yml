@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
@@ -18,10 +17,9 @@ jobs:
   deploy:
     name: Upload website via FTP
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
 
@@ -31,14 +29,10 @@ jobs:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-
           protocol: ftp
           port: 21
-
           local-dir: ./
-
-          server-dir: ./home/vol1_7/infinityfree.com/{{ secrets.FTP_USERNAME }}/htdocs/
-          
+          server-dir: /htdocs/
           exclude: |
             **/.git*
             **/.git*/**
